@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Secure - AI-Powered Exam Integrity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.15);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            letter-spacing: 0.3px;
+            position: relative;
+        }
+
+        .nav-links button::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links button:hover {
+            color: #fff;
+        }
+
+        .nav-links button:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 6%;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at bottom, rgba(168, 85, 247, 0.15) 0%, transparent 50%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, transparent 60%);
+            border-radius: 50%;
+            top: -400px;
+            right: -200px;
+            animation: float 8s ease-in-out infinite;
+            filter: blur(80px);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 60%);
+            border-radius: 50%;
+            bottom: -300px;
+            left: -100px;
+            animation: float 10s ease-in-out infinite reverse;
+            filter: blur(80px);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 5.5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease-out;
+            letter-spacing: -2px;
+            font-weight: 900;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #fff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #c4b5fd;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .hero .tagline {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #e0e7ff;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            color: white;
+            padding: 1.3rem 4rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.4);
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(99, 102, 241, 0.5);
+        }
+
+        section {
+            padding: 8rem 6%;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 5rem;
+            background: linear-gradient(135deg, #fff 0%, #c4b5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            font-weight: 800;
+        }
+
+        .problem-section {
+            background: linear-gradient(180deg, #0a0e27 0%, #1a1d3a 50%, #0a0e27 100%);
+        }
+
+        .problem-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 6rem;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .lock-icon {
+            font-size: 18rem;
+            text-align: center;
+            opacity: 0.9;
+            filter: drop-shadow(0 20px 40px rgba(99, 102, 241, 0.3));
+        }
+
+        .problem-text h3 {
+            font-size: 1.8rem;
+            color: #fca5a5;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        .problem-text > p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #e0e7ff;
+            font-weight: 400;
+        }
+
+        .problem-text ul {
+            list-style: none;
+            margin: 2.5rem 0;
+            background: rgba(99, 102, 241, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #fca5a5;
+        }
+
+        .problem-text li {
+            padding: 1rem 0;
+            padding-left: 3rem;
+            position: relative;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #e0e7ff;
+            font-weight: 400;
+        }
+
+        .problem-text li::before {
+            content: '⚠️';
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+
+        .problem-highlight {
+            font-size: 1.5rem;
+            margin-top: 2.5rem;
+            color: #fca5a5;
+            font-weight: 700;
+            line-height: 1.5;
+            padding: 1.5rem;
+            background: rgba(252, 165, 165, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #fca5a5;
+        }
+
+        .solution-section {
+            background: linear-gradient(180deg, #0a0e27 0%, #1a1d3a 100%);
+        }
+
+        .solution-logo {
+            text-align: center;
+            margin: 2rem 0 4rem;
+        }
+
+        .brain-icon {
+            font-size: 12rem;
+            display: inline-block;
+            animation: pulse 3s ease-in-out infinite;
+            filter: drop-shadow(0 20px 50px rgba(168, 85, 247, 0.5));
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.95; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+
+        .solution-logo h3 {
+            font-size: 3rem;
+            margin-top: 2rem;
+            letter-spacing: 2px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .solution-description {
+            text-align: center;
+            font-size: 1.5rem;
+            max-width: 950px;
+            margin: 0 auto 4rem;
+            color: #e0e7ff;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .features-section {
+            background: linear-gradient(180deg, #1a1d3a 0%, #0a0e27 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(168, 85, 247, 0.08) 100%);
+            border: 2px solid rgba(99, 102, 241, 0.2);
+            border-radius: 25px;
+            padding: 3rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(99, 102, 241, 0.3);
+            border-color: rgba(168, 85, 247, 0.6);
+        }
+
+        .feature-card .icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 1.2rem;
+            color: #c4b5fd;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #e0e7ff;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        .workflow-section {
+            background: linear-gradient(180deg, #0a0e27 0%, #1a1d3a 100%);
+        }
+
+        .workflow-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .workflow-description {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(168, 85, 247, 0.08) 100%);
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            border-radius: 25px;
+            padding: 4rem;
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.2);
+        }
+
+        .workflow-description h3 {
+            font-size: 2rem;
+            color: #c4b5fd;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .workflow-description p {
+            font-size: 1.2rem;
+            color: #e0e7ff;
+            line-height: 1.9;
+            font-weight: 400;
+        }
+
+        .tech-stack-section {
+            background: linear-gradient(180deg, #1a1d3a 0%, #0a0e27 100%);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .tech-card {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.08) 0%, rgba(6, 182, 212, 0.08) 100%);
+            border: 2px solid rgba(20, 184, 166, 0.3);
+            border-radius: 25px;
+            padding: 3rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .tech-card:hover::before {
+            opacity: 1;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(20, 184, 166, 0.3);
+            border-color: rgba(20, 184, 166, 0.6);
+        }
+
+        .tech-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+            color: #5eead4;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tech-card ul {
+            list-style: none;
+            line-height: 2.2;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tech-card li {
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.1rem;
+            color: #e0e7ff;
+            font-weight: 400;
+        }
+
+        .tech-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #5eead4;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .impact-section {
+            background: linear-gradient(180deg, #0a0e27 0%, #1a1d3a 100%);
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .impact-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(168, 85, 247, 0.12) 100%);
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            border-radius: 25px;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .impact-card:hover::before {
+            opacity: 1;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(99, 102, 241, 0.4);
+            border-color: rgba(168, 85, 247, 0.7);
+        }
+
+        .impact-card .icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .impact-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            color: #c4b5fd;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .impact-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #e0e7ff;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        .key-features-section {
+            background: linear-gradient(180deg, #1a1d3a 0%, #0a0e27 100%);
+        }
+
+        .key-features-subtitle {
+            font-size: 2.2rem;
+            color: #c4b5fd;
+            margin-bottom: 5rem;
+            font-weight: 300;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            background: linear-gradient(180deg, #0a0e27 0%, #050614 100%);
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 2px solid rgba(99, 102, 241, 0.2);
+        }
+
+        footer p {
+            color: #a5b4fc;
+            font-size: 1.05rem;
+            line-height: 2;
+            font-weight: 400;
+        }
+
+        @media (max-width: 1024px) {
+            .problem-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .lock-icon {
+                font-size: 12rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .nav-links button {
+                font-size: 0.85rem;
+            }
+
+            section {
+                padding: 5rem 5%;
+            }
+
+            .features-grid, .tech-grid, .impact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            font-size: 2rem;
+            opacity: 0.6;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">EXAM SECURE</div>
+        <ul class="nav-links">
+            <li><button onclick="scrollToSection('home')">Home</button></li>
+            <li><button onclick="scrollToSection('problem')">Problem</button></li>
+            <li><button onclick="scrollToSection('solution')">Solution</button></li>
+            <li><button onclick="scrollToSection('features')">Features</button></li>
+            <li><button onclick="scrollToSection('impact')">Impact</button></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>EXAM SECURE</h1>
+            <p class="subtitle">LAN-Based AI Monitoring System</p>
+            <p class="tagline">Ensuring Safe and Fair Examinations</p>
+            <button class="cta-button" onclick="scrollToSection('solution')">
+                Discover Our Solution
+            </button>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <section id="problem" class="problem-section">
+        <h2 class="section-title">The Challenge</h2>
+        <div class="problem-content">
+            <div class="lock-icon">🔒</div>
+            <div class="problem-text">
+                <h3>Every year, schools face the ongoing battle to maintain exam integrity.</h3>
+                <p>Students increasingly access unauthorized tools, switch between applications, and employ various unfair methods during examinations.</p>
+                
+                <h3 style="margin-top: 3rem;">Current online proctoring solutions fall short:</h3>
+                <ul>
+                    <li>Prohibitively expensive for educational institutions to implement and maintain</li>
+                    <li>Heavily dependent on cloud infrastructure, creating significant data privacy concerns</li>
+                    <li>Easily circumvented by tech-savvy students using modern workarounds</li>
+                </ul>
+
+                <p class="problem-highlight">
+                    There is a critical need for a secure, cost-effective, and institution-controlled examination monitoring solution.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="solution" class="solution-section">
+        <h2 class="section-title">Our Innovation</h2>
+        <div class="solution-logo">
+            <div class="brain-icon">🧠</div>
+            <h3>EXAM SECURE</h3>
+        </div>
+        <p class="solution-description">
+            A sophisticated LAN-based AI monitoring system that guarantees examination integrity through intelligent local monitoring, real-time supervision, and advanced security protocols—all without relying on external cloud services.
+        </p>
+    </section>
+
+    <section id="features" class="features-section">
+        <h2 class="section-title">Core Capabilities</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="icon">🔐</span>
+                <h3>Intelligent Exam Mode</h3>
+                <p>Activates a secure examination environment that restricts device access to pre-approved applications only, effectively preventing unauthorized tool usage and ensuring complete focus during assessments.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="icon">👨‍🏫</span>
+                <h3>Real-Time Dashboard</h3>
+                <p>Empowers educators with a comprehensive command center featuring live monitoring, instant alerts, and remote control capabilities to supervise all student activities throughout the examination period.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="icon">🔐</span>
+                <h3>Military-Grade Security</h3>
+                <p>Implements AES-256 encryption to protect all sensitive examination data locally on your network, eliminating cloud dependencies and ensuring complete institutional control over student information.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="workflow" class="workflow-section">
+        <h2 class="section-title">System Architecture</h2>
+        <div class="workflow-container">
+            <div class="workflow-description">
+                <h3>Comprehensive Three-Tier Monitoring System</h3>
+                <p>Our intelligent architecture combines student-side agents for monitoring and control, a powerful Node.js backend for command management and data processing, and an intuitive React-based dashboard for educators. The system continuously monitors student behavior, manages access permissions, facilitates real-time communication, and maintains detailed audit logs—all while ensuring data never leaves your institution's network.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-stack-section">
+        <h2 class="section-title">Technology Stack</h2>
+        <div class="tech-grid">
+            <div class="tech-card">
+                <h3>📱 Student Agent (Python)</h3>
+                <ul>
+                    <li>Manages comprehensive monitoring, command execution, and screen locking mechanisms</li>
+                    <li>Powered by: pywin32, psutil, websockets, and ctypes for system-level control</li>
+                </ul>
+            </div>
+
+            <div class="tech-card">
+                <h3>⚙️ Backend Server (Node.js)</h3>
+                <ul>
+                    <li>Orchestrates commands, maintains audit logs, and enables seamless real-time communication</li>
+                    <li>Built with: Express.js for routing, Socket.IO for websockets, and SQLite for data persistence</li>
+                </ul>
+            </div>
+
+            <div class="tech-card">
+                <h3>💻 Teacher Dashboard (React.js)</h3>
+                <ul>
+                    <li>Presents student status, system logs, and security alerts with dynamic real-time updates</li>
+                    <li>Leveraging: React for UI, Tailwind CSS for styling, and WebSocket API for live data</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="impact" class="impact-section">
+        <h2 class="section-title">Impact & Market Potential</h2>
+        <div class="impact-grid">
+            <div class="impact-card">
+                <span class="icon">🚫</span>
+                <h3>Eliminate Digital Malpractice</h3>
+                <p>Completely prevent cheating, unauthorized application access, and unfair practices during examinations through AI-powered monitoring</p>
+            </div>
+
+            <div class="impact-card">
+                <span class="icon">💰</span>
+                <h3>Cost-Effective Solution</h3>
+                <p>Dramatically reduce examination costs by eliminating expensive commercial proctoring subscriptions and recurring cloud service fees</p>
+            </div>
+
+            <div class="impact-card">
+                <span class="icon">🔒</span>
+                <h3>Enhanced Data Privacy</h3>
+                <p>Protect sensitive student information from third-party breaches and unauthorized access through local encryption and on-premises storage</p>
+            </div>
+
+            <div class="impact-card">
+                <span class="icon">📈</span>
+                <h3>Scalable Enterprise Platform</h3>
+                <p>Evolve into a comprehensive B2C solution serving schools, universities, and certification bodies requiring secure online examination infrastructure</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="key-features-section">
+        <h2 class="section-title">Competitive Advantages</h2>
+        <p class="key-features-subtitle">Complete institutional control. Zero compromise on security.</p>
+        
+        <div class="impact-grid">
+            <div class="impact-card">
+                <span class="icon">📝</span>
+                <h3>Black Box Audit Logs</h3>
+                <p>Automatically detects and records suspicious application switching, unauthorized access attempts, and network disconnections</p>
+            </div>
+
+            <div class="impact-card">
+                <span class="icon">🔐</span>
+                <h3>AES-256 Encryption</h3>
+                <p>Secures all examination data locally using military-grade encryption standards</p>
+            </div>
+
+            <div class="impact-card">
+                <span class="icon">👨‍🏫</span>
+                <h3>Unified Control Dashboard</h3>
+                <p>Enables real-time monitoring with instant intervention and comprehensive oversight capabilities</p>
+            </div>
+
+            <div class="impact-card">
+                <span class="icon">💵</span>
+                <h3>Zero Recurring Costs</h3>
+                <p>One-time implementation with no subscription fees or cloud service dependencies</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>© 2025 Exam Secure</strong> | Pitch-A-Thon Competition | Cyber Security Innovation</p>
+        <p style="margin-top: 1rem;">Revolutionizing examination integrity through advanced AI technology</p>
+    </footer>
+
+    <script>
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animations to cards
+        document.querySelectorAll('.feature-card, .tech-card, .impact-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(40px)';
+            card.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            observer.observe(card);
+        });
+
+        // Hide scroll indicator on scroll
+        window.addEventListener('scroll', () => {
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            if (scrollIndicator) {
+                if (window.scrollY > 100) {
+                    scrollIndicator.style.opacity = '0';
+                } else {
+                    scrollIndicator.style.opacity = '0.6';
+                }
+            }
+        });
+
+        // Parallax effect for hero background
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const hero = document.querySelector('.hero');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
